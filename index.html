@@ -48,10 +48,6 @@ nav button[aria-current]::after{content:"";background:#469575;border-radius:4px 
 #matchCount{line-height:22px;min-width:23px;border-radius:20px;background:#e4f2e9;color:#307352;padding:0 6px;font-weight:850;font-size:13px}
 .tools{gap:clamp(15px,1.7vw,30px)}
 #together{gap:10px;font-weight:750;font-size:15px;color:var(--text);white-space:nowrap}
-.switch{display:block;width:41px;height:24px;background:#bbc7c5;border-radius:24px;padding:3px;transition:background .2s}
-.switch:before{content:"";display:block;width:18px;height:18px;background:white;border-radius:100%;box-shadow:0 1px 3px #1234;transition:transform .2s}
-[aria-checked=true] .switch{background:#45936f}
-[aria-checked=true] .switch:before{transform:translateX(17px)}
 .round{width:40px;height:40px;border-radius:100%;color:#4e6464}
 #settings{border:1px solid #dce6e1;background:#fff}
 main{width:100%}
@@ -215,9 +211,6 @@ details{border-top:1px solid var(--line);margin-top:12px}
  #settings{width:34px;height:34px}
  #settings .i{width:19px}
  #together{gap:7px;font-size:13px}
- .switch{height:21px;width:34px}
- .switch:before{height:15px;width:15px}
- [aria-checked=true] .switch:before{transform:translateX(13px)}
  nav{justify-content:space-between;gap:0}
  nav button{font-size:14px;gap:5px}
  nav button .i{width:18px;height:18px}
@@ -442,12 +435,76 @@ details{border-top:1px solid var(--line);margin-top:12px}
  #card .tag .i{display:none}
 }
 
-#surnameForm{padding-bottom:10px;margin-bottom:16px;border-bottom:1px solid var(--line)}
-#surnameForm h3{margin:0 0 8px}
-#surnameInput{flex:1;min-width:0;border:1px solid #c9dbd2;background:white;padding:11px 14px;border-radius:15px;font-size:16px}
 #modalTitle,#modalBody,.rowname{overflow-wrap:anywhere}
 .meterLabel{flex-basis:8.3em}
 #card .name.wrapName{white-space:normal;overflow-wrap:anywhere;text-wrap:balance;max-width:88%;flex:none}
+#together{border-radius:30px;background:#edf6ee;color:#236747;padding:9px 12px;gap:6px}
+#together .i{width:16px;height:16px}
+#together .i:last-child{width:13px;transform:rotate(90deg)}
+#modal.welcome{width:min(454px,94vw);padding-top:20px;max-height:96svh}
+#modal.welcome::backdrop{background:#cce4f82b;backdrop-filter:none}
+.welcome .dialogHead,.intro{display:none}
+.welcome .intro{display:block;text-align:center}
+.intro .animal{height:100px;margin:auto}
+.intro h2{font-size:clamp(21px,5.6vw,29px);letter-spacing:-.047em;margin:6px auto}
+#modalBody .intro p{margin-bottom:21px}
+.field,.modeChoice legend{display:block;font-weight:850;font-size:15px;padding:0;min-width:0}
+#familyForm input[type=text],#voter{
+ display:block;font-size:16px;font-weight:650;padding:11px 13px;border:1px solid #c9dbd2;
+ border-radius:14px;background:white;width:100%;height:47px;min-width:0;margin-top:6px
+}
+#familyForm input::placeholder{color:#798887;font-weight:550}
+.modeChoice{border:0;padding:0;margin:18px 0;min-width:0}
+.modeChoice>div,.nicknames{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:7px}
+.modeChoice label{border:1.5px solid #d4e0db;border-radius:16px;padding:12px;cursor:pointer;display:flex;gap:9px;background:white}
+.modeChoice label:has(:checked){border-color:#3b9369;box-shadow:inset 0 0 0 .6px #3b9369;background:#eff9ef;color:#225b40}
+.modeChoice input{accent-color:var(--main);margin:4px 0 0;width:16px;height:16px;flex-shrink:0}
+.modeChoice b,.modeChoice small{display:block}
+.modeChoice small{font-size:13px;font-weight:650;color:var(--text);line-height:1.28;margin-top:3px}
+#soloPicker{margin-bottom:14px}
+.nicknames:has([hidden]){grid-template-columns:1fr}
+#modalBody .privacy{text-align:center;margin:10px 0 0;font-size:13px;color:var(--muted)}
+#familyForm .primary{font-size:17px}
+.profileRow{display:flex;width:100%;text-align:left;justify-content:space-between;gap:14px;border:1px solid var(--line);background:white;padding:14px 15px;margin-top:10px;border-radius:16px}
+.profileRow[aria-current=true]{background:#edf8f0;color:var(--green);border-color:#7eb192}
+.profileRow small{display:block;font-size:14px;font-weight:650;color:var(--text);margin-top:4px}
+.profileRow>span{min-width:0}
+.profileRow .i{width:20px}
+.roles button .nickname,.voterow b,.handoff{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:92px}
+.handoff{max-width:40%}
+.voterow b{min-width:0}
+.roles .nickname{min-width:0}
+.roles{max-width:100%;min-width:0}
+@media(max-width:620px){
+ .roles button .nickname{max-width:16vw}
+ .roles button{padding-inline:5px;min-width:0}
+ .roles .avatar{flex:none}
+ .decktop{grid-template-columns:1fr minmax(0,auto) 1fr}
+ .modeChoice label{padding:10px;gap:7px}
+ .modeChoice>div,.nicknames{gap:8px}
+ .field,.modeChoice legend{font-size:14px}
+ #together{padding:8px 10px}
+}
+@media(max-width:355px){
+ .roles button .nickname{max-width:15vw}
+ .modeChoice label{padding:8px;gap:5px}
+ .modeChoice small{font-size:12px}
+ .modeChoice input{width:13px;height:13px}
+ .field{font-size:13px}
+ #together{padding:7px 8px}
+}
+@media(max-height:690px){
+ .intro .animal{height:58px}
+ #modal.welcome{padding:10px 17px 14px}
+ #modalBody .intro p{margin-bottom:11px;font-size:14px}
+ .modeChoice{margin:11px 0}
+ #saveFamily{margin-top:13px}
+}
+.onboarding main,.onboarding header{visibility:hidden}
+.welcome .intro h2{color:#244a3d}
+#modal.welcome{box-shadow:0 15px 50px #49696224,0 3px 7px #233e4010}
+#modal.welcome .dialogHead{display:block;position:absolute;width:1px;height:1px;overflow:hidden;padding:0;clip-path:inset(50%)}
+#modal .handoff,.chip{overflow-wrap:anywhere}
 
 </style>
 </head>
@@ -467,10 +524,10 @@ details{border-top:1px solid var(--line);margin-top:12px}
     <nav aria-label="Main">
       <button data-page="deck"><span data-i="cards"></span>Discover</button>
       <button data-page="all"><span data-i="book"></span>All names</button>
-      <button data-page="matches"><span data-i="hearts"></span>Matches <span id="matchCount">0</span></button>
+      <button data-page="matches"><span data-i="hearts"></span><span id="savedLabel">Matches</span> <span id="matchCount">0</span></button>
     </nav>
     <div class="tools">
-      <button id="together" role="switch" aria-checked="true" title="Take turns on each name, or browse independently">Double swipe <span class="switch"></span></button>
+      <button id="together" aria-haspopup="dialog" title="Change voting mode or surname">Choose mode</button>
       <button id="settings" class="round" aria-label="Settings and help" title="Settings and help" data-i="gear"></button>
     </div>
   </div>
@@ -505,29 +562,46 @@ details{border-top:1px solid var(--line);margin-top:12px}
 <div id="reader" class="sr" aria-live="polite"></div>
 <div id="storageWarning" hidden>Votes are only saved for this session. Use Settings to back them up.</div>
 <input type="file" hidden id="importFile" accept=".json,application/json">
-<template id="surnameSettings">
-  <form id="surnameForm">
-    <h3><label for="surnameInput">Surname</label></h3>
-    <div class="split">
-      <input type="text" id="surnameInput" required maxlength="48" autocomplete="family-name" spellcheck="false" aria-describedby="surnameHint">
-      <button type="submit" class="primary">Save</button>
+<template id="profileForm">
+  <form id="familyForm">
+    <div class="intro">
+      <div class="animal" aria-hidden="true" style="--ax:0%;--ay:0%"></div>
+      <h2>Welcome to NameSprout</h2>
+      <p>Find a first name that fits your family.</p>
     </div>
-    <p class="sub" id="surnameHint">Updates full names and scores for both parents. Your votes stay the same.</p>
+    <label class="field">Baby’s surname
+      <input type="text" id="surnameInput" required maxlength="48" autocomplete="family-name" spellcheck="false" placeholder="Enter a last name" dir="auto">
+    </label>
+    <fieldset class="modeChoice">
+      <legend>How would you like to vote?</legend>
+      <div>
+        <label><input type="radio" name="mode" value="couple" checked><span><b>Couple</b><small>Take turns on each name</small></span></label>
+        <label><input type="radio" name="mode" value="solo"><span><b>Solo</b><small>Pick your own favorites</small></span></label>
+      </div>
+    </fieldset>
+    <label class="field" id="soloPicker" hidden>Who’s voting?<select id="voter"></select></label>
+    <div class="nicknames">
+      <label class="field"><span>Your name</span><input type="text" id="person0" placeholder="Optional" maxlength="24" autocomplete="off" dir="auto"></label>
+      <label class="field"><span>Partner’s name</span><input type="text" id="person1" placeholder="Optional" maxlength="24" autocomplete="off" dir="auto"></label>
+    </div>
+    <button class="primary full" id="saveFamily" type="submit">Start exploring</button>
+    <p class="privacy">Names and votes stay in this browser.</p>
   </form>
 </template>
 <template id="about">
   <h3>Two ways to vote</h3>
-  <p>With <b>Double swipe</b> on, the highlighted parent goes first. Hand over the same name for the second vote. The next name appears once you’ve both voted.</p>
-  <p>Turn it off to browse separately. Pick Husband or Wife above the card to resume that parent’s deck. The same votes carry over between modes.</p>
+  <p>In <b>Couple</b> mode, take turns on the same device. The highlighted person goes first. Pass the name to your partner for a second vote. Matches shows names you both like.</p>
+  <p>In <b>Solo</b> mode, each vote moves to the next name. Favorites shows your Yes and Maybe lists. Tap the mode at the top to switch voters or modes. Both people’s votes carry over.</p>
+  <p>Use Settings to add a profile for another couple. Everyone using this browser can switch profiles. Separate devices don’t sync automatically.</p>
   <h3>Swipe, tap or type</h3>
-  <p>Swipe left for No, up for Maybe, or right for Yes. You can also use the three buttons or the arrow keys. Undo with the curved arrow or ⌘/Ctrl + Z. Open a name in All names to change either vote.</p>
+  <p>Swipe left for No, up for Maybe, or right for Yes. You can also use the three buttons or the arrow keys. Undo with the curved arrow or ⌘/Ctrl + Z. Open a name in All names to change a vote.</p>
   <p><b>Matches</b> shows two Yes votes. <b>Discuss</b> includes two Maybes or a Yes and a Maybe. See all completed pairs under <b>Both voted</b>.</p>
   <h3>How names sound with {{surname}}</h3>
-  <p>Change the surname in Settings to try another pairing. Tap the green meter for a breakdown, or sort by synergy in All names or Matches.</p>
+  <p>Change the surname in Settings to try another pairing. Tap the green meter for a breakdown, or sort by synergy in All names or your saved list.</p>
   <p>Rhythm and the transition between names each count for 30 points. Sound contrast counts for 25 and spelling length for 15. We estimate surname pronunciation from spelling, so try saying each full name aloud. Your votes are independent of the score.</p>
   <h3>Uniqueness</h3>
   <p>Higher scores mean rarer first names. We count how many of the other 999 names were given to more U.S. boys in 2024, then round that percentage to the nearest whole number. For example, Miles was less common than 33 names, so it scores 3/100.</p>
-  <p>Each spelling counts separately. Names with the same count get the same score. The comparison always uses the full deck, even when you filter or vote. To see the rarest names first, choose <b>Most unique</b> in All names or Matches.</p>
+  <p>Each spelling counts separately. Names with the same count get the same score. The comparison always uses the full deck, even when you filter or vote. To see the rarest names first, choose <b>Most unique</b> in All names or your saved list.</p>
   <p>Tap the purple meter for the birth count and an estimate of how often that spelling appeared. We divide the <a href="https://www.ssa.gov/oact/babynames/numberUSbirths.html" target="_blank" rel="noopener">1,853,397 U.S. boys born in 2024 in Social Security records</a> by the count for each name to estimate “1 in N.”</p>
   <h3>English names for the {{surname}} family</h3>
   <p>All 1,000 English-language choices appear in U.S. boys’ birth records for 2024. The deck includes American classics, newer choices, unisex names and rare finds. Some come from other languages and have long been used in English.</p>
@@ -798,7 +872,7 @@ const wTransitions={
 };
 
 const surnameKey='namesprout.surname.v1';
-let surname='Cheung';
+let surname='';
 function cleanSurname(value){
  const text=(value||'').normalize('NFC').trim().replace(/\s+/g,' ');
  return text.length<=48 && /^\p{L}[\p{L}\p{M} ’'ʼ.·‐‑-]*$/u.test(text)?text:''
@@ -924,7 +998,7 @@ function avatar(i){
  const fringe=i?'<path d="M14 33Q12 11 32 10q19 0 18 23-13-4-18-14-3 8-18 14Z" fill="#493934"/>':'<path d="M15 33Q5 14 22 12q12-11 25 1 9 5 2 20l-5-12q-8 6-24 4z" fill="#403835"/>';
  return '<svg class="avatar" viewBox="0 0 64 64" aria-hidden="true" style="border-radius:50%"><circle cx="32" cy="32" r="32" fill="'+(i?'#f9d9cc':'#cbe4f5')+'"/>'+hair+'<path d="M11 65Q14 50 31 50 50 50 54 65" fill="'+(i?'#e88575':'#598cb5')+'"/><rect x="27" y="45" width="10" height="11" rx="4" fill="#f6be90"/><path d="M16 31C5 27 10 44 17 41c3 15 27 15 30 0 8 2 11-13 1-10C48 7 16 6 16 31Z" fill="#ffd6ae"/>'+fringe+'<g fill="#403430"><ellipse cx="24.8" cy="34" rx="1.9" ry="2.4"/><ellipse cx="39.2" cy="34" rx="1.9" ry="2.4"/></g><path d="M29 41q3 3 6 0" fill="none" stroke="#9d5d41" stroke-linecap="round" stroke-width="1.8"/><path d="M19 39h4m18 0h4" stroke-linecap="round" stroke="#faada0" stroke-width="3.5"/></svg>'
 }
-const people=['Husband','Wife'],choices=['no','maybe','yes'],labels={no:'No',maybe:'Maybe',yes:'Yes'},popNames=['Popular','Familiar','Uncommon','Rare'];
+const choices=['no','maybe','yes'],labels={no:'No',maybe:'Maybe',yes:'Yes'},popNames=['Popular','Familiar','Uncommon','Rare'];
 const tidy=s=>s.toLowerCase().replaceAll('đ','d').replaceAll('ı','i').normalize('NFD').replace(/[\u0300-\u036f\s\-]/g,'');
 const fmt=n=>n.toLocaleString('en-US');
 const names=JSON.parse($('#data').textContent).map(([name,style,meaning,count,person,beats,end,previous,firstW,innerW],idx)=>{
@@ -963,20 +1037,137 @@ function migrate(s){
 let state=emptyState(),page='deck',current=null,turn=0,drag=null,lock=false,sub='all',limit=40,sort='az',timer,prevFocus;
 let matchFilter=blank();
 const modal=$('#modal'),card=$('#card'),motion=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Keep each profile independent, including when two profiles are open in different tabs.
+const profilePrefix='namesprout.family.v1.',lastProfile='namesprout.current.v1';
+const families=new Map();
+let familyId='',nicknames=['',''],firstRun=false;
+const safeName=value=>typeof value==='string'?cleanSurname(value):'';
+const personLabel=i=>nicknames[i]||('Parent '+(i+1));
+const displayName=i=>nicknames[i]||(state.pair?personLabel(i):'You');
+const voters=()=>state.pair?[0,1]:[state.active];
+const modeName=()=>state.pair?'Couple':'Solo';
+function savedState(saved){
+ const next=emptyState();
+ if(!validBackup(saved))return next;
+ next.votes=saved.votes;next.active=saved.active===1?1:0;next.pair=saved.pair!==false;
+ if(Object.keys(filterChoices).every(k=>Array.isArray(saved.f?.[k])&&saved.f[k].every(v=>filterChoices[k].includes(v))))next.f=saved.f;
+ if(Array.isArray(saved.history))next.history=saved.history.filter(h=>h&&byId.has(h.id)&&[0,1].includes(h.who)&&(!h.prev||choices.includes(h.prev)));
+ return next
+}
+function readFamilies(){
+ for(let i=0;i<localStorage.length;i++){
+  const key=localStorage.key(i);
+  if(!key?.startsWith(profilePrefix))continue;
+  const id=key.slice(profilePrefix.length);
+  if(!/^[a-z0-9-]+$/.test(id))continue;
+  try{
+   const item=JSON.parse(localStorage.getItem(key));
+   if(safeName(item?.surname)&&validBackup(item.state)){
+    families.set(id,{surname:safeName(item.surname),nicknames:[0,1].map(i=>safeName(item.nicknames?.[i])),state:savedState(item.state)})
+   }
+  }catch{} // An unreadable profile must not hide other families.
+ }
+}
 function load(){
  try{
+  readFamilies();
+  const last=localStorage.getItem(lastProfile);
+  if(families.size){useFamily(families.has(last)?last:families.keys().next().value);return}
   const stored=localStorage.getItem(KEY);
   const saved=stored===null?migrate(JSON.parse(localStorage.getItem(LEGACY))):JSON.parse(stored);
-  if(validBackup(saved)){
-   state.votes=saved.votes;state.active=saved.active===1?1:0;state.pair=saved.pair!==false;
-   if(Object.keys(filterChoices).every(k=>Array.isArray(saved.f?.[k])&&saved.f[k].every(v=>filterChoices[k].includes(v))))state.f=saved.f;
-   if(Array.isArray(saved.history))state.history=saved.history.filter(h=>byId.has(h.id)&&[0,1].includes(h.who)&&(!h.prev||choices.includes(h.prev)));
-  }
+  state=savedState(saved);
+  if(validBackup(saved)&&state.votes.some(v=>Object.keys(v).length))nicknames=['Husband','Wife'];
+  surname=safeName(localStorage.getItem(surnameKey));
+ }catch{$('#storageWarning').hidden=false}
+ if(!surname){editFamily('welcome');return}
+ familyId='original';
+ persist(true);refreshScores();render()
+}
+function useFamily(id){
+ const item=families.get(id);
+ if(!item)return;
+ familyId=id;surname=item.surname;nicknames=item.nicknames;state=item.state;
+ if(modal.open)closeDialog();
+ try{localStorage.setItem(lastProfile,id)}catch{$('#storageWarning').hidden=false}
+ incoming=null;refreshScores();navigate('deck')
+}
+function persist(select=false){
+ const item={surname,nicknames,state};
+ families.set(familyId,item);
+ try{
+  localStorage.setItem(profilePrefix+familyId,JSON.stringify(item));
+  if(select)localStorage.setItem(lastProfile,familyId);
+  $('#storageWarning').hidden=true
  }catch{$('#storageWarning').hidden=false}
 }
-function persist(){
- try{localStorage.setItem(KEY,JSON.stringify(state));$('#storageWarning').hidden=true}catch{$('#storageWarning').hidden=false}
+function familySummary(item){
+ const {pair,active,votes}=item.state;
+ const label=i=>item.nicknames[i]||'Parent '+(i+1);
+ const who=pair?label(0)+' &amp; '+label(1):item.nicknames[active]||'Solo voter';
+ const count=votes.reduce((n,v)=>n+Object.keys(v).length,0);
+ return '<span>'+item.surname+' · '+(pair?'Couple':'Solo')+'<small>'+who+' · '+fmt(count)+(count===1?' vote':' votes')+'</small></span>'
 }
+function profiles(){
+ try{readFamilies()}catch{}
+ const list=[...families].map(([id,item])=>'<button class="profileRow" data-family="'+id+'" aria-current="'+(id===familyId)+'">'+familySummary(item)+icon(id===familyId?'check':'next')+'</button>').join('');
+ openDialog('Profiles','<p>Each profile has its own surname, voting mode and votes in this browser.</p>'+list+'<button class="primary full" data-act="newFamily">Add a profile</button>')
+}
+function editFamily(action='edit'){
+ firstRun=action==='welcome';
+ const fresh=action==='new',editing=action==='edit';
+ const base=fresh?emptyState():state;
+ const active=base.active;
+ const hasPartner=!fresh&&(nicknames.some(Boolean)||base.votes.some(v=>Object.keys(v).length)||editing&&base.pair);
+ modal.classList.toggle('welcome',firstRun);
+ if(firstRun){
+  document.body.classList.add('onboarding');
+  $('#close').hidden=true;
+ }
+ openDialog(firstRun?'Welcome to NameSprout':fresh?'New profile':'Name & voting mode',$('#profileForm').innerHTML);
+ const form=$('#familyForm'),input=$('#surnameInput'),picker=$('#voter');
+ input.value=fresh?'':surname;
+ $('#saveFamily').textContent=editing?'Save changes':fresh?'Create profile':'Start exploring';
+ if(!fresh&&base.votes.some(v=>Object.keys(v).length))$('.privacy').textContent='Your existing votes will stay in this profile.';
+ form.elements.mode.value=base.pair?'couple':'solo';
+ picker.innerHTML=[0,1].map(i=>'<option value="'+i+'">'+personLabel(i)+'</option>').join('');
+ picker.value=String(active);
+ const fields=[$('#person0'),$('#person1')];
+ fields.forEach((el,i)=>el.value=fresh?'':nicknames[i]);
+ function showFields(){
+  const pair=form.elements.mode.value==='couple';
+  $('#soloPicker').hidden=pair||!hasPartner;
+  fields.forEach((el,i)=>{
+   el.disabled=el.parentElement.hidden=!pair&&i!==Number(picker.value);
+   el.previousElementSibling.textContent=pair?(i?'Partner’s name':'Your name'):'Your name';
+   if(pair&&hasPartner)el.previousElementSibling.textContent='Parent '+(i+1)+' name';
+  })
+ }
+ form.onchange=showFields;
+ form.oninput=e=>e.target.setCustomValidity('');
+ showFields();
+ form.onsubmit=e=>{
+  e.preventDefault();
+  for(const el of [input,...fields]){
+   if(el.disabled||el!==input&&!el.value.trim())continue;
+   if(!cleanSurname(el.value)){
+    el.setCustomValidity('Start with a letter. Spaces, apostrophes and hyphens are welcome.');
+    el.reportValidity();return
+   }
+  }
+  if(fresh||firstRun)familyId=crypto.randomUUID();
+  state=base;
+  state.pair=form.elements.mode.value==='couple';
+  state.active=Number(picker.value);
+  surname=cleanSurname(input.value);
+  nicknames=fields.map((el,i)=>el.disabled?(fresh?'':nicknames[i]):cleanSurname(el.value));
+  firstRun=false;modal.classList.remove('welcome');document.body.classList.remove('onboarding');
+  $('#close').hidden=false;
+  persist(true);closeDialog();refreshScores();navigate(editing?page:'deck');
+  if(!$('#storageWarning').hidden)toast('Changes apply only to this session');
+  else if(editing)toast(modeName()+' mode · '+surname)
+ }
+}
+modal.addEventListener('cancel',e=>{if(firstRun)e.preventDefault()});
 function toast(msg,heart=false){
  clearTimeout(timer);const el=$('#alert');el.textContent=msg;
  if(heart)el.insertAdjacentHTML('afterbegin',icon('yes'));
@@ -985,9 +1176,10 @@ function toast(msg,heart=false){
 const getFilter=()=>page==='matches'?matchFilter:state.f;
 const test=(n,f)=>Object.entries(f).every(([k,a])=>!a.length||a.includes(n[k]));
 const activeFilters=f=>Object.values(f).some(a=>a.length);
-const opinions=n=>state.votes.map(v=>v[n.id]);
-const both=n=>opinions(n).every(Boolean);
-const match=n=>opinions(n).every(v=>v==='yes');
+const opinions=n=>voters().map(i=>state.votes[i][n.id]);
+const favorite=n=>state.votes[state.active][n.id]==='yes';
+const both=n=>state.pair&&opinions(n).every(Boolean);
+const match=n=>state.pair&&opinions(n).every(v=>v==='yes');
 const discuss=n=>both(n)&&!match(n)&&!opinions(n).includes('no');
 const rated=n=>state.pair?both(n):!!state.votes[state.active][n.id];
 const animal=n=>'<div class="animal" aria-hidden="true" style="--ax:'+(n%3)*50+'%;--ay:'+(n%6>=3?100:0)+'%"></div>';
@@ -1000,8 +1192,10 @@ function tags(n){
 }
 const empty=(title,msg,btn='',a=3)=>'<div class="emptycard">'+animal(a)+'<h2>'+title+'</h2><p>'+msg+'</p><div>'+btn+'</div></div>';
 function updateHeader(){
- $('#together').setAttribute('aria-checked',state.pair);
- $('#matchCount').textContent=fmt(names.filter(match).length);
+ $('#together').innerHTML=icon(state.pair?'hearts':'yes')+modeName()+icon('next');
+ $('#together').setAttribute('aria-label',modeName()+' mode. Change name or voting mode');
+ $('#savedLabel').textContent=state.pair?'Matches':'Favorites';
+ $('#matchCount').textContent=fmt(names.filter(state.pair?match:favorite).length);
  $$('nav button').forEach(el=>{if(el.dataset.page===page)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});
  $$('[data-filter]').forEach(e=>e.classList.toggle('filtering',activeFilters(getFilter())));
 }
@@ -1018,27 +1212,29 @@ function showDeck(){
  const count=pool.filter(rated).length;
  $$('[data-role]').forEach((b,i)=>{
   b.setAttribute('aria-pressed',turn===i);
-  b.innerHTML=avatar(i)+people[i]+(state.pair&&current&&state.votes[i][current.id]?'<span class="done">'+icon('check')+'</span>':'');
+  b.hidden=!state.pair&&i!==turn;
+  b.title=displayName(i);
+  b.innerHTML=avatar(i)+'<span class="nickname">'+displayName(i)+'</span>'+(state.pair&&current&&state.votes[i][current.id]?'<span class="done">'+icon('check')+'</span>':'');
  });
- $('#undo').disabled=!state.history.length;
+ $('#undo').disabled=undoIndex()<0;
  $('.decisions').hidden=$('#hint').hidden=!current;
  card.className='paper';card.style.transform='';card.style.opacity='';
  if(!current){
   card.classList.add('empty');
   const filtered=activeFilters(state.f);
-  card.innerHTML=empty(!pool.length?'No names found':filtered?'That’s the whole set!':'All caught up!',!pool.length?'Try another combination of filters.':(state.pair?'You’ve both voted on ':people[turn]+' has reviewed ')+fmt(count)+(count===1?' name.':' names.'),
-    (filtered?'<button class="secondary" data-act="clear">Clear filters</button>':'')+(!state.pair?'<button class="secondary" data-act="switch">Switch to '+people[1-turn]+'</button>':'')+'<button class="primary" data-page="matches">See matches</button>',2);
+  card.innerHTML=empty(!pool.length?'No names found':filtered?'That’s the whole set!':'All caught up!',!pool.length?'Try another combination of filters.':(state.pair?'You’ve both voted on ':'You’ve reviewed ')+fmt(count)+(count===1?' name.':' names.'),
+    (filtered?'<button class="secondary" data-act="clear">Clear filters</button>':'')+'<button class="primary" data-page="matches">'+(state.pair?'See matches':'See favorites')+'</button>',2);
   return
  }
  const n=current;
  card.innerHTML='<div class="corner"><div class="counter" aria-label="Name '+(count+1)+' of '+pool.length+'"><b>'+fmt(count+1)+'</b><span>/</span>'+fmt(pool.length)+'</div><button class="round" aria-label="About '+n.name+'" title="Name details" data-name="'+n.id+'">'+icon('info')+'</button></div>'+animal(n.idx)+'<h1 class="name">'+fullName(n)+'</h1><div class="gloss">'+icon('spark')+n.meaning+icon('spark')+'</div>'+tags(n)+synergyMeter(n,'card')+uniquenessMeter(n,'card')+'<div class="stamp" hidden></div>';
  if(state.pair && state.votes[1-turn][n.id]){
   const marker=card.querySelector('.counter');
-  marker.classList.add('handoff');marker.textContent=people[turn]+'’s turn';
+  marker.classList.add('handoff');marker.textContent=displayName(turn)+'’s turn';
  }
  fitName();
  $('#hint').innerHTML='<span class="desktop">Swipe or use&nbsp;</span>'+['left','up','right'].map(k=>'<kbd>'+icon(k)+'</kbd>').join('')+'<span class="desktop">&nbsp;to vote</span><span class="mobilehint">Swipe left, up or right to vote</span>';
- $('#reader').textContent=people[turn]+'’s turn. '+fullText(n)+'. Synergy '+n.fit.score+' out of 100. Uniqueness '+n.uniqueness+' out of 100. '+n.meaning+'. '+n.style+'. '+n.pop+' in the U.S.';
+ $('#reader').textContent=(state.pair?displayName(turn)+'’s turn. ':'')+fullText(n)+'. Synergy '+n.fit.score+' out of 100. Uniqueness '+n.uniqueness+' out of 100. '+n.meaning+'. '+n.style+'. '+n.pop+' in the U.S.';
 }
 function fitName(){
  const el=$('#card .name');if(!el||page!=='deck')return;
@@ -1061,13 +1257,15 @@ function record(id,who,val){
  if(val)state.votes[who][id]=val;else delete state.votes[who][id];
  persist()
 }
+const undoIndex=()=>state.history.findLastIndex(h=>state.pair||h.who===state.active);
 function undo(){
- if(lock||drag||!state.history.length)return;
- const h=state.history.pop();
+ const index=undoIndex();
+ if(lock||drag||index<0)return;
+ const [h]=state.history.splice(index,1);
  if(h.prev)state.votes[h.who][h.id]=h.prev;else delete state.votes[h.who][h.id];
  state.active=state.pair?h.active:h.who;
  persist();render();
- toast('Undid '+people[h.who]+'’s vote for '+byId.get(h.id).name)
+ toast('Undid '+(state.pair?displayName(h.who)+'’s':'your')+' vote for '+byId.get(h.id).name)
 }
 function vote(v){
  if(page!=='deck'||!current||lock||modal.open||drag)return;
@@ -1127,23 +1325,20 @@ card.addEventListener('pointerup',e=>finishDrag(e));
 card.addEventListener('pointercancel',e=>finishDrag(e,true));
 card.addEventListener('lostpointercapture',e=>finishDrag(e,true));
 function pickRole(i){
+ if(!state.pair)return editFamily();
  if(state.pair&&current&&state.votes[i][current.id]){
-  toast(people[i]+' has voted. It’s '+people[turn]+'’s turn.');return
+  toast(displayName(i)+' has voted. It’s '+displayName(turn)+'’s turn.');return
  }
  state.active=i;persist();render()
 }
-function togglePair(){
- if(page==='deck'&&state.pair)state.active=turn;state.pair=!state.pair;persist();render();
- toast(state.pair?'Take turns on the same name':'Separate decks · Select a parent to vote')
-}
 function navigate(to){
- page=to;sub=to==='matches'?'match':'all';sort=to==='matches'?'deck':'az';limit=40;$('#query').value='';
+ page=to;sub=to==='matches'?(state.pair?'match':'positive'):'all';sort=to==='matches'?'deck':'az';limit=40;$('#query').value='';
  if(to==='matches')matchFilter=blank();
  render();window.scrollTo(0,0)
 }
 function filteredList(){
  const q=tidy($('#query').value);
- const conditions={all:()=>true,match,discuss,both,unseen:n=>!rated(n),husband:n=>!!state.votes[0][n.id],wife:n=>!!state.votes[1][n.id],positive:n=>opinions(n).includes('yes'),maybe:n=>opinions(n).includes('maybe'),no:n=>opinions(n).includes('no')};
+ const conditions={all:()=>true,match,discuss,both,unseen:n=>!rated(n),first:n=>!!state.votes[0][n.id],second:n=>!!state.votes[1][n.id],positive:n=>opinions(n).includes('yes'),maybe:n=>opinions(n).includes('maybe'),no:n=>opinions(n).includes('no')};
  const suffix=tidy(surname);
  const fullQuery=q.endsWith(suffix)&&byId.has(q.slice(0,-suffix.length));
  const rows=names.filter(n=>conditions[sub](n)&&test(n,getFilter())&&(fullQuery?q===n.id+suffix:!q||q===suffix||n.text.includes(q)));
@@ -1154,22 +1349,25 @@ function filteredList(){
  return rows
 }
 function badge(v,i){
- return '<span class="pill '+(v||'')+'" title="'+people[i]+': '+(labels[v]||'No vote')+'" aria-label="'+people[i]+': '+(labels[v]||'No vote')+'">'+people[i][0]+' '+(v?icon(v):'–')+'</span>'
+ return '<span class="pill '+(v||'')+'" title="'+displayName(i)+': '+(labels[v]||'No vote')+'" aria-label="'+displayName(i)+': '+(labels[v]||'No vote')+'">'+(state.pair?(displayName(0)[0]===displayName(1)[0]?String(i+1):displayName(i)[0]):'')+' '+(v?icon(v):'–')+'</span>'
 }
 function showList(){
  const shared=page==='matches';
- $('#listTitle').textContent=shared?'Matches':'All names';
- const tabs=shared?[['match','Both yes'],['discuss','Discuss'],['both','Both voted']]:[['all','All'],['unseen','To review'],['husband','Husband'],['wife','Wife'],['positive','Yes'],['maybe','Maybe'],['no','No']];
- $('#listTabs').innerHTML=tabs.map(([id,label])=>'<button class="chip" data-tab="'+id+'" aria-pressed="'+(sub===id)+'">'+label+(shared?' · '+fmt(names.filter({match,discuss,both}[id]).length):'')+'</button>').join('');
+ $('#listTitle').textContent=shared?(state.pair?'Matches':'Favorites'):'All names';
+ const sharedTabs=state.pair?[['match','Both yes'],['discuss','Discuss'],['both','Both voted']]:[['positive','Yes'],['maybe','Maybe']];
+ const parentTabs=state.pair?[['first',displayName(0)],['second',displayName(1)]]:[];
+ const tabs=shared?sharedTabs:[['all','All'],['unseen','To review'],...parentTabs,['positive','Yes'],['maybe','Maybe'],['no','No']];
+ const counts={match,discuss,both,positive:favorite,maybe:n=>state.votes[state.active][n.id]==='maybe'};
+ $('#listTabs').innerHTML=tabs.map(([id,label])=>'<button class="chip" data-tab="'+id+'" aria-pressed="'+(sub===id)+'">'+label+(shared?' · '+fmt(names.filter(counts[id]).length):'')+'</button>').join('');
  const rows=filteredList();
  $('#resultMeta').innerHTML='<span>'+fmt(rows.length)+(rows.length===1?' name':' names')+'</span><select id="sort" aria-label="Sort names"><option value="az">Name A–Z</option><option value="deck">Deck order</option><option value="popular">Most popular</option><option value="unique">Most unique</option><option value="synergy">'+pairingLabel()+'</option></select>';
  $('#sort').value=sort;
  $('#sort').onchange=e=>{sort=e.target.value;limit=40;showList();$('#sort').focus()};
- $('#results').innerHTML=rows.slice(0,limit).map(n=>'<button class="row" data-name="'+n.id+'"><span class="rowtitle"><span class="rowname">'+fullName(n)+'</span><small>'+n.style+' · '+n.meaning+'</small>'+synergyMeter(n,"row")+uniquenessMeter(n,"row")+'</span>'+poptag(n)+'<span class="votes">'+opinions(n).map(badge).join('')+'</span>'+icon('next')+'</button>').join('');
+ $('#results').innerHTML=rows.slice(0,limit).map(n=>'<button class="row" data-name="'+n.id+'"><span class="rowtitle"><span class="rowname">'+fullName(n)+'</span><small>'+n.style+' · '+n.meaning+'</small>'+synergyMeter(n,"row")+uniquenessMeter(n,"row")+'</span>'+poptag(n)+'<span class="votes">'+voters().map(i=>badge(state.votes[i][n.id],i)).join('')+'</span>'+icon('next')+'</button>').join('');
  $('#more').hidden=rows.length<=limit;$('#download').disabled=!rows.length;
  if(!rows.length){
   const searching=activeFilters(getFilter())||$('#query').value.trim();
-  const messages={match:['Waiting for a match','When you both vote Yes, the name will appear here.'],discuss:['Nothing to discuss yet','Come back for names with two Maybes or a Yes and a Maybe.'],both:['No pairs yet','Vote on a name together to compare your choices.'],unseen:['All caught up!','You’ve reviewed every name in this deck.']};
+  const messages={positive:['No favorites yet','Vote Yes to save a name here.'],maybe:['No Maybes yet','Vote Maybe to revisit a name here.'],match:['Waiting for a match','When you both vote Yes, the name will appear here.'],discuss:['Nothing to discuss yet','Come back for names with two Maybes or a Yes and a Maybe.'],both:['No pairs yet','Vote on a name together to compare your choices.'],unseen:['All caught up!','You’ve reviewed every name in this deck.']};
   const msg=searching?['No names found','Try clearing your search and filters.']:messages[sub]||['No votes here yet','Start swiping to build your list.'];
   $('#results').innerHTML=empty(...msg,searching?'<button class="secondary" data-act="clear">Clear search & filters</button>':'<button class="primary" data-page="deck">Discover names</button>',1)
  }
@@ -1181,7 +1379,7 @@ function openDialog(title,html){
 }
 function closeDialog(){modal.close();if(prevFocus?.isConnected)prevFocus.focus({preventScroll:true})}
 function details(n,showVotes=page!=='deck',expanded=false){
- const buttons=showVotes?'<h3>Votes</h3>'+people.map((p,i)=>'<div class="voterow">'+avatar(i)+'<b>'+p+'</b>'+choices.map(v=>'<button class="vote '+v+'" data-edit="'+i+'" data-id="'+n.id+'" data-value="'+v+'" aria-label="'+p+' '+labels[v]+'" aria-pressed="'+(state.votes[i][n.id]===v)+'">'+icon(v)+labels[v]+'</button>').join('')+'</div>').join('')+'<p class="sub">Tap a selected vote to remove it. Changes save immediately.</p>':'';
+ const buttons=showVotes?'<h3>Votes</h3>'+voters().map(i=>'<div class="voterow">'+avatar(i)+'<b>'+displayName(i)+'</b>'+choices.map(v=>'<button class="vote '+v+'" data-edit="'+i+'" data-id="'+n.id+'" data-value="'+v+'" aria-label="'+displayName(i)+' '+labels[v]+'" aria-pressed="'+(state.votes[i][n.id]===v)+'">'+icon(v)+labels[v]+'</button>').join('')+'</div>').join('')+'<p class="sub">Tap a selected vote to remove it. Changes save immediately.</p>':'';
  const source=n.person?'<div class="namesake"><strong>Chinese American namesake</strong><br>'+n.person[0]+' · '+n.person[1]+'</div>':'';
  openDialog(fullText(n),'<div class="detail"><p>'+n.meaning+'</p>'+tags(n)+'</div>'+synergyDetails(n,expanded)+uniquenessDetails(n,!expanded)+source+buttons+'<button class="primary full" data-act="close">'+(showVotes?'Done':'Back to deck')+'</button>')
 }
@@ -1202,38 +1400,29 @@ function setFilter(f){
  persist();limit=40;if(modal.open)closeDialog();render()
 }
 function settings(){
- const matchCount=names.filter(match).length;
  const link=(i,title,act)=>'<button class="linebutton" data-act="'+act+'">'+icon(i)+title+icon('next')+'</button>';
- openDialog('Settings & help',$('#surnameSettings').innerHTML+'<h3>Your progress</h3>'+people.map((p,i)=>{
+ const progress=voters().map(i=>{
   const c=Object.keys(state.votes[i]).length;
-  return '<div class="stat"><div class="split"><b>'+p+'</b><span>'+fmt(c)+' / 1,000</span></div><div class="track"><i style="width:'+c/10+'%"></i></div></div>'
- }).join('')+'<p class="sub">'+fmt(names.filter(both).length)+' reviewed together · '+fmt(matchCount)+(matchCount===1?' match':' matches')+'</p>'+link('info','How to vote & name sources','about')+'<h3>Votes on this device</h3><p>Votes stay in this browser for this file. Both profiles can be viewed here. Back up before moving the file or clearing browser data.</p><p>On separate devices, turn off Double swipe and choose a different parent on each. Save a backup on one device and import it on the other.</p>'+link('save','Save backup','backup')+link('load','Import votes','import')+'<button class="lnk danger" style="margin-top:15px" data-act="reset">Reset both parents’ votes</button>')
- const input=$('#surnameInput');
- input.value=surname;
- input.oninput=()=>input.setCustomValidity('');
- $('#surnameForm').onsubmit=e=>{
-  e.preventDefault();
-  const next=cleanSurname(input.value);
-  if(!next){
-   input.setCustomValidity('Enter a surname starting with a letter. Spaces, apostrophes and hyphens are welcome.');
-   input.reportValidity();return
-  }
-  const q=tidy($('#query').value),suffix=tidy(surname);
-  if(q===suffix||q.endsWith(suffix)&&byId.has(q.slice(0,-suffix.length)))$('#query').value='';
-  surname=next;
-  refreshScores();
-  closeDialog();render();
-  try{localStorage.setItem(surnameKey,surname);toast('Surname saved')}
-  catch{toast('Surname changed for this session only')}
- }
+  return '<div class="stat"><div class="split"><b>'+displayName(i)+'</b><span>'+fmt(c)+' / 1,000</span></div><div class="track"><i style="width:'+c/10+'%"></i></div></div>'
+ }).join('');
+ const favorites=names.filter(favorite).length;
+ const summary=state.pair?fmt(names.filter(both).length)+' reviewed together · '+fmt(names.filter(match).length)+' matched':fmt(favorites)+(favorites===1?' favorite':' favorites');
+ openDialog('Settings & help',
+  '<button class="profileRow" data-act="editFamily"><span>'+surname+' · '+modeName()+'<small>Edit surname, voters and mode</small></span>'+icon('next')+'</button>'+
+  link('cards','Switch or add a profile','profiles')+
+  '<h3>Your progress</h3>'+progress+'<p class="sub">'+summary+'</p>'+
+  link('info','How to vote & name sources','about')+
+  '<h3>Votes on this device</h3><p>Votes stay in this browser. Backups include both voters in this profile. To combine votes from two devices, choose a different voter on each, then save a backup on one and import it on the other.</p>'+
+  link('save','Save backup','backup')+link('load','Import votes','import')+
+  '<button class="lnk danger" style="margin-top:15px" data-act="reset">Reset this profile’s votes</button>')
 }
 function download(filename,data,type){
  const url=URL.createObjectURL(new Blob([data],{type}));
  const a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000)
 }
 function exportList(){
- const rows=filteredList().map(n=>[n.name,n.style,n.beats,n.meaning,n.pop,n.count,n.person?n.person[0]:'',fullText(n),n.fit.score,...opinions(n).map(v=>labels[v]||''),match(n)?'Both yes':discuss(n)?'Discuss':both(n)?'At least one no':'Pending',n.uniqueness,n.oneIn]);
- rows.unshift(['Name','Style','Syllables','Meaning or association','U.S. popularity','U.S. boys 2024','Chinese American namesake','Full name',surname+' synergy / 100','Husband','Wife','Result','Uniqueness in deck / 100','Approx. 1 in N U.S. boys (2024)']);
+ const rows=filteredList().map(n=>[n.name,n.style,n.beats,n.meaning,n.pop,n.count,n.person?n.person[0]:'',fullText(n),n.fit.score,...opinions(n).map(v=>labels[v]||''),!state.pair?(labels[opinions(n)[0]]||'Pending'):match(n)?'Both yes':discuss(n)?'Discuss':both(n)?'At least one no':'Pending',n.uniqueness,n.oneIn]);
+ rows.unshift(['Name','Style','Syllables','Meaning or association','U.S. popularity','U.S. boys 2024','Chinese American namesake','Full name',surname+' synergy / 100',...voters().map(displayName),'Result','Uniqueness in deck / 100','Approx. 1 in N U.S. boys (2024)']);
  download('NameSprout-'+(page==='matches'?sub:'names')+'.csv','\uFEFF'+rows.map(row=>row.map(s=>'"'+String(s).replaceAll('"','""')+'"').join(',')).join('\r\n'),'text/csv;charset=utf-8')
 }
 let incoming;
@@ -1259,17 +1448,18 @@ function merge(replace){
  state.history=[];incoming=null;persist();closeDialog();render();toast('Votes imported')
 }
 const acts={
- settings,close:closeDialog,about:()=>openDialog('How it works',$('#about').innerHTML.replaceAll('{{surname}}',surname)+'<button class="primary full" data-act="settings">Back to settings</button>'),
+ profiles,editFamily,newFamily:()=>editFamily('new'),settings,close:closeDialog,about:()=>openDialog('How it works',$('#about').innerHTML.replaceAll('{{surname}}',surname)+'<button class="primary full" data-act="settings">Back to settings</button>'),
  backup:()=>download('NameSprout-votes.json',JSON.stringify({format:KEY,votes:state.votes}),'application/json'),
  import:()=>$('#importFile').click(),merge:()=>merge(false),replace:()=>merge(true),
- reset:()=>openDialog('Reset votes?','<p>This will clear all votes and matches for both parents in this browser. Save a backup first if you want to keep them.</p><div class="split"><button class="secondary" data-act="settings">Cancel</button><button class="primary" style="background:#a5453b" data-act="confirmReset">Clear all votes</button></div>'),
- confirmReset:()=>{state=emptyState();persist();closeDialog();navigate('deck');toast('Votes cleared')},
+ reset:()=>openDialog('Reset votes?','<p>This will clear both voters’ choices in the '+surname+' profile only. Save a backup first if you want to keep them.</p><div class="split"><button class="secondary" data-act="settings">Cancel</button><button class="primary" style="background:#a5453b" data-act="confirmReset">Clear all votes</button></div>'),
+ confirmReset:()=>{state={...emptyState(),pair:state.pair,active:state.active};persist();closeDialog();navigate('deck');toast('Votes cleared')},
  resetFilters:()=>{draft=blank();updateFilter()},clear:()=>{$('#query').value='';setFilter(blank())},
- apply:()=>setFilter(draft),switch:()=>pickRole(1-state.active)
+ apply:()=>setFilter(draft)
 };
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||lock||drag||b.disabled)return;
  const d=b.dataset;
+ if(d.family)return useFamily(d.family);
  if(d.page)return navigate(d.page);
  if(d.score)return details(byId.get(d.score),false,true);
  if(d.uniqueness)return details(byId.get(d.uniqueness),false);
@@ -1290,11 +1480,11 @@ document.addEventListener('click',e=>{
   if(match(n)&&!was)$('#modalBody .sub:last-of-type').textContent='You both love '+n.name+'!';
   return
  }
- const handlers={settings,undo,together:togglePair,close:closeDialog,more:()=>{limit+=60;showList()},download:exportList};
+ const handlers={settings,undo,together:editFamily,close:closeDialog,more:()=>{limit+=60;showList()},download:exportList};
  handlers[b.id]?.()
 });
 modal.addEventListener('click',e=>{
- if(e.target!==modal)return;
+ if(firstRun||e.target!==modal)return;
  const r=modal.getBoundingClientRect();
  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDialog()
 });
@@ -1306,9 +1496,7 @@ document.addEventListener('keydown',e=>{
  const v={ArrowLeft:'no',ArrowRight:'yes',ArrowUp:'maybe',ArrowDown:'maybe'}[e.key];
  if(v){e.preventDefault();vote(v)}
 });
-try{surname=cleanSurname(localStorage.getItem(surnameKey))||surname}catch{}
-refreshScores();
-load();render();persist()
+load();
 
 </script>
 </body>
